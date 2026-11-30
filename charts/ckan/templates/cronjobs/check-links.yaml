@@ -1,3 +1,4 @@
+{{- if .Values.checklinks.enabled }}
 {{- $fullName := print .Release.Name "-check-links" -}}
 apiVersion: batch/v1
 kind: CronJob
@@ -77,3 +78,4 @@ spec:
           nodeSelector:
             kubernetes.io/arch: {{ .Values.arch }}
           {{- end }}
+{{- end }}

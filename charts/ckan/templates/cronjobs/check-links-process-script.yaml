@@ -1,3 +1,4 @@
+{{- if .Values.checklinks.enabled }}
 {{- $fullName := (print .Release.Name "-check-links-process-script") -}}
 apiVersion: v1
 kind: ConfigMap
@@ -25,3 +26,4 @@ data:
     pip install -r check_links-requirements.txt
     python process_check_links_report.py --input "$PROCESS_FILE" --output-dir /check_links --set-state "$STATE" --reindex-timestamp "$REPORT_TIMESTAMP" --mode live
     python solr_reindex_package_ids.py --input-file "$REINDEX_FILE"
+{{- end }}

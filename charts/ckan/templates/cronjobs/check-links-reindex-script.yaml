@@ -1,3 +1,4 @@
+{{- if .Values.checklinks.enabled }}
 {{- $fullName := (print .Release.Name "-check-links-reindex-script") -}}
 apiVersion: v1
 kind: ConfigMap
@@ -19,3 +20,4 @@ data:
 
     pip install -r check_links-requirements.txt
     python solr_reindex_package_ids.py --input-file "/check_links/packages_to_reindex.txt"
+{{- end }}

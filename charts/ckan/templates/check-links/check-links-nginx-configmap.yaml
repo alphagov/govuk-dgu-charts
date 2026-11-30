@@ -1,3 +1,4 @@
+{{- if .Values.checklinks.enabled }}
 {{- if .Values.ckan.nginx.configMap.create }}
 {{- $fullName := (print .Release.Name "-check-links-output") -}}
 apiVersion: v1
@@ -86,4 +87,5 @@ data:
         }
       }
     }
+{{- end }}
 {{- end }}
