@@ -33,6 +33,7 @@ spec:
                 port:
                   number: 8000
           {{- end }}
+          {{- if $.Values.checklinks.enabled }}
           - path: /check-links-output
             pathType: Prefix
             backend:
@@ -40,6 +41,7 @@ spec:
                 name: {{ $.Release.Name }}-check-links-output
                 port:
                   number: 8080
+          {{- end }}
   {{- if .tls.enabled }}
   tls:
     - hosts:
