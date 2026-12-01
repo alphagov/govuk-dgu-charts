@@ -157,6 +157,8 @@ ckan:
     targetS3BucketName: ""
 
 checklinks:
+  enabled: false
+  replicaCount: 0
   nginx:
     image:
       repository: nginx

@@ -1,4 +1,4 @@
-{{- if .Values.appEnabled }}
+{{- if .Values.checklinks.enabled }}
 {{- $fullName := print .Release.Name "-check-links-output" -}}
 apiVersion: apps/v1
 kind: Deployment
@@ -11,7 +11,7 @@ metadata:
   annotations:
     reloader.stakater.com/auto: "true"
 spec:
-  replicas: 1
+  replicas: {{ .Values.checklinks.replicaCount}}
   revisionHistoryLimit: 2
   selector:
     matchLabels:
