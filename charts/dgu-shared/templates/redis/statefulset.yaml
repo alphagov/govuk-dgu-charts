@@ -11,7 +11,7 @@ spec:
     metadata:
       labels:
         app: {{ .Release.Name }}-redis
-        app.kubernetes.io/arch: {{ default "amd64" .Values.arch }}
+        app.kubernetes.io/arch: arm64
     spec:
       containers:
         - name: redis

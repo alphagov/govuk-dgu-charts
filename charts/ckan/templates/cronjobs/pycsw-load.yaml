@@ -6,7 +6,7 @@ metadata:
   annotations:
     argocd.argoproj.io/ignore-healthcheck: "true"
   labels:
-    app.kubernetes.io/arch: {{ default "amd64" .Values.arch }}
+    app.kubernetes.io/arch: arm64
 spec:
   schedule: "47 1 * * *"
   suspend: {{ .Values.suspendCronJobs }}
@@ -17,7 +17,7 @@ spec:
     metadata:
       name: {{ .Release.Name }}-pycsw-load
       labels:
-        app.kubernetes.io/arch: {{ default "amd64" .Values.arch }}
+        app.kubernetes.io/arch: arm64
     spec:
       backoffLimit: 0
       activeDeadlineSeconds: 171000  # 171000 s = 47.5 hours.
@@ -25,7 +25,7 @@ spec:
         metadata:
           name: {{ .Release.Name }}-pycsw-load
           labels:
-            app.kubernetes.io/arch: {{ default "amd64" .Values.arch }}
+            app.kubernetes.io/arch: arm64
         spec:
           {{- include "ckan.pycsw-init" . | nindent 10 }}
           restartPolicy: Never

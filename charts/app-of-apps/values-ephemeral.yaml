@@ -1,6 +1,5 @@
 ckanHelmValues:
   environment: ephemeral
-  arch: arm64
   ckan:
     appResources:
       limits:
@@ -103,7 +102,6 @@ datagovukHelmValues:
   environment: ephemeral
   dev:
     enabled: true
-  arch: arm64
   find:
     appResources:
       limits:
@@ -133,6 +131,5 @@ datagovukHelmValues:
     enabled: true
 
 dguSharedHelmValues:
-  arch: arm64
   redis:
     replicaCount: 1

@@ -21,7 +21,7 @@ spec:
       labels:
         app: {{ $fullName }}
         app.kubernetes.io/name: {{ $fullName }}
-        app.kubernetes.io/arch: {{ default "amd64" .Values.arch }}
+        app.kubernetes.io/arch: arm64
     spec:
       containers:
         - name: datagovuk-feature

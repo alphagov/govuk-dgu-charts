@@ -1,6 +1,5 @@
 ckanHelmValues:
   environment: production
-  arch: arm64
   script:
     enabled: false
     description: "Delete a list of datasets given by DEFRA"
@@ -142,7 +141,6 @@ ckanHelmValues:
     enabled: true
 datagovukHelmValues:
   environment: production
-  arch: arm64
   datagovuk:
     featureFlagsEnabled: ""
     replicaCount: 2
@@ -193,7 +191,6 @@ datagovukHelmValues:
   externalSecret:
     enabled: true
 dguSharedHelmValues:
-  arch: arm64
   redis:
     replicaCount: 1
     resources:
