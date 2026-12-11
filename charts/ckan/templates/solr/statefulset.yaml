@@ -75,13 +75,4 @@ spec:
           persistentVolumeClaim:
             claimName: {{ .Values.solr.persistence.persistentVolumeClaimName }}
       {{- end }}
-      {{- if eq "arm64" .Values.arch }}
-      tolerations:
-        - key: arch
-          operator: Equal
-          value: {{ .Values.arch }}
-          effect: NoSchedule
-      nodeSelector:
-        kubernetes.io/arch: {{ .Values.arch }}
-      {{- end }}
 {{- end }}

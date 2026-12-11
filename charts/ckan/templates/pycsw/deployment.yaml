@@ -64,13 +64,4 @@ spec:
             periodSeconds: 3
           {{- end }}
       {{ include "ckan.pycsw-volumes" . | nindent 6 }}
-      {{- if eq "arm64" .Values.arch }}
-      tolerations:
-        - key: arch
-          operator: Equal
-          value: {{ .Values.arch }}
-          effect: NoSchedule
-      nodeSelector:
-        kubernetes.io/arch: {{ .Values.arch }}
-      {{- end }}
 {{- end }}
