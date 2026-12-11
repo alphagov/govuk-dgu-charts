@@ -15,7 +15,7 @@ spec:
     metadata:
       labels:
         app: {{ .Release.Name }}-static-harvest-source
-        app.kubernetes.io/arch: {{ default "amd64" .Values.arch }}
+        app.kubernetes.io/arch: arm64
     spec:
       securityContext:
         runAsNonRoot: true

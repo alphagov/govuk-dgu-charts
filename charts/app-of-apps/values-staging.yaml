@@ -1,6 +1,5 @@
 ckanHelmValues:
   environment: staging
-  arch: arm64
   script:
     enabled: false
     description: "Delete a list of datasets given by DEFRA"
@@ -138,7 +137,6 @@ ckanHelmValues:
   externalReadonlySecret:
     enabled: true
 datagovukHelmValues:
-  arch: arm64
   environment: staging
   datagovuk:
     featureFlagsEnabled: ""
@@ -191,7 +189,6 @@ datagovukHelmValues:
   externalSecret:
     enabled: true
 dguSharedHelmValues:
-  arch: arm64
   redis:
     replicaCount: 1
     resources:

@@ -5,7 +5,7 @@ metadata:
     argocd.argoproj.io/ignore-healthcheck: "true"
   name: {{ .Release.Name }}-solr-index-rebuild
   labels:
-    app.kubernetes.io/arch: {{ default "amd64" .Values.arch }}
+    app.kubernetes.io/arch: arm64
 spec:
   schedule: "0 6-22 * * *"
   suspend: {{ .Values.suspendCronJobs }}
@@ -14,13 +14,13 @@ spec:
     metadata:
       name: {{ .Release.Name }}-solr-index-rebuild
       labels:
-        app.kubernetes.io/arch: {{ default "amd64" .Values.arch }}
+        app.kubernetes.io/arch: arm64
     spec:
       template:
         metadata:
           name: {{ .Release.Name }}-solr-index-rebuild
           labels:
-            app.kubernetes.io/arch: {{ default "amd64" .Values.arch }}
+            app.kubernetes.io/arch: arm64
         spec:
           containers:
             - name: ckan

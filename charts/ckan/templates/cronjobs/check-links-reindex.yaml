@@ -7,7 +7,7 @@ metadata:
   annotations:
     argocd.argoproj.io/ignore-healthcheck: "true"
   labels:
-    app.kubernetes.io/arch: {{ default "amd64" .Values.arch }}
+    app.kubernetes.io/arch: arm64
 spec:
   schedule: "0 0 * * 0"  # At 00:00 on Sunday
   suspend: true
@@ -16,13 +16,13 @@ spec:
     metadata:
       name: {{ $fullName }}
       labels:
-        app.kubernetes.io/arch: {{ default "amd64" .Values.arch }}
+        app.kubernetes.io/arch: arm64
     spec:
       template:
         metadata:
           name: {{ $fullName }}
           labels:
-            app.kubernetes.io/arch: {{ default "amd64" .Values.arch }}
+            app.kubernetes.io/arch: arm64
         spec:
           initContainers:
             - name: config-set
