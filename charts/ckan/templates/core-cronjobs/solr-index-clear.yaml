@@ -6,7 +6,7 @@ metadata:
   annotations:
     argocd.argoproj.io/ignore-healthcheck: "true"
   labels:
-    app.kubernetes.io/arch: {{ default "amd64" .Values.arch }}
+    app.kubernetes.io/arch: arm64
 spec:
   schedule: "0 8 * * 0"
   suspend: {{ .Values.suspendCronJobs }}
@@ -15,13 +15,13 @@ spec:
     metadata:
       name: {{ .Release.Name }}-solr-index-clear
       labels:
-        app.kubernetes.io/arch: {{ default "amd64" .Values.arch }}
+        app.kubernetes.io/arch: arm64
     spec:
       template:
         metadata:
           name: {{ .Release.Name }}-solr-index-clear
           labels:
-            app.kubernetes.io/arch: {{ default "amd64" .Values.arch }}
+            app.kubernetes.io/arch: arm64
         spec:
           containers:
             - name: ckan
@@ -41,9 +41,9 @@ spec:
           restartPolicy: OnFailure
           securityContext:
             runAsNonRoot: true
-            runAsUser: 900
-            runAsGroup: 900
-            fsGroup: 900
+            runAsUser: {{ .Values.ckan.securityContext.runAsUser }}
+            runAsGroup: {{ .Values.ckan.securityContext.runAsGroup }}
+            fsGroup: {{ .Values.ckan.securityContext.fsGroup }}
             seccompProfile:
               type: RuntimeDefault
           volumes:
