@@ -1,0 +1,51 @@
+{{- fullName := print .Release.Name "-indexer" -}}
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ fullName }}
+  annotations:
+    argocd.argoproj.io/ignore-healthcheck: "true"
+  labels:
+    app.kubernetes.io/arch: arm64
+spec:
+  schedule: "0 6-22 * * *"
+  suspend: {{ .Values.suspendCronJobs }}
+  jobTemplate:
+    metadata:
+      name: {{ fullName }}
+      labels:
+        app.kubernetes.io/arch: arm64
+    spec:
+      template:
+        metadata:
+          name: {{ fullName }}
+          labels:
+            app.kubernetes.io/arch: arm64
+        spec:
+          containers:
+            - name: indexer
+              image: '{{ include "docker-uri" (dict "environment" .Values.environment "app" "indexer" "files" $.Files) }}'
+              imagePullPolicy: Always
+              command: [ python, -m, indexer.cli, index ]
+              env:
+                {{ include "datagovuk.environment-variables" . | nindent 16 }}
+              volumeMounts:
+                - name: production-ini
+                  mountPath: /config
+                  readOnly: true
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop: ["ALL"]
+          restartPolicy: OnFailure
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 900
+            runAsGroup: 900
+            fsGroup: 900
+            seccompProfile:
+              type: RuntimeDefault
+          volumes:
+            - name: production-ini
+              configMap:
+                name: {{ .Release.Name }}-{{ .Values.ckan.ckanIniConfigMap }}
