@@ -23,10 +23,6 @@ ckanHelmValues:
         cpu: 2
     args: ["gunicorn -c $CKAN_CONFIG/gunicorn_config.py --bind 0.0.0.0:5000 wsgi:application --timeout 120 --workers 9"]
     replicaCount: 3
-    securityContext:
-      runAsUser: 900
-      runAsGroup: 900
-      fsGroup: 900
     ingress:
       host: ckan.eks.staging.govuk.digital
       ingressClassName: aws-alb
@@ -55,7 +51,7 @@ ckanHelmValues:
         enabled: true
     probes:
       enabled: true
-    ckanIniConfigMap: ckan-production-ini-2-10
+    ckanIniConfigMap: ckan-production-ini-2-10-11
     config:
       dbInit: false
       site:
