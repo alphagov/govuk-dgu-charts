@@ -1,10 +1,5 @@
 environment: test
 
-# arch determines whether the app should schedule on amd64 or arm64 nodes.
-# TODO: remove `arch` once the ARM migration is complete and we're no longer
-# running mixed-arch clusters.
-arch: amd64
-
 # set to false to disable all app deployments in this chart
 appEnabled: true
 
@@ -12,6 +7,7 @@ appEnabled: true
 suspendCronJobs: false
 
 script:
+  runBeforeDate: ""
   keep_up_time: ""
   enabled: false
   requirementsUrl: ""
@@ -26,6 +22,8 @@ script:
   catOutput: false
   probes:
     enabled: true
+  image: "ghcr.io/alphagov/ckan:v1.19.3"
+  ckanIniConfigMap: ckan-production-ini-2-10
 
 ckan:
   replicaCount: 1
@@ -33,7 +31,11 @@ ckan:
     enabled: false
     iamRoleARN: ""
   appPort: 5000
-  args: ["gunicorn --bind 0.0.0.0:5000 wsgi:application --timeout 120 --workers 8"]
+  securityContext:
+    runAsUser: 503
+    runAsGroup: 502
+    fsGroup: 502
+  args: ["gunicorn --bind 0.0.0.0:5000 wsgi:application --timeout 120 --workers 8 --worker-tmp-dir /tmp"]
   ingress:
     enabled: true
     host: ckan.eks.test.govuk.digital
@@ -43,7 +45,7 @@ ckan:
       enabled: false
   probes:
     enabled: false
-  ckanIniConfigMap: ckan-production-ini-2-10
+  ckanIniConfigMap: ckan-production-ini-2-10-11
   config:
     dbInit: true
     org_index_name: dgu_organisations_2

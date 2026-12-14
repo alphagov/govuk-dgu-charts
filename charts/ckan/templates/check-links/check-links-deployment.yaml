@@ -21,13 +21,13 @@ spec:
       labels:
         app: {{ $fullName }}
         app.kubernetes.io/name: {{ $fullName }}
-        app.kubernetes.io/arch: {{ default "amd64" .Values.arch }}
+        app.kubernetes.io/arch: arm64
     spec:
       securityContext:
         runAsNonRoot: true
-        runAsUser: 900
-        runAsGroup: 900
-        fsGroup: 900
+        runAsUser: {{ .Values.ckan.securityContext.runAsUser }}
+        runAsGroup: {{ .Values.ckan.securityContext.runAsGroup }}
+        fsGroup: {{ .Values.ckan.securityContext.fsGroup }}
         seccompProfile:
           type: RuntimeDefault
       containers:
@@ -105,13 +105,4 @@ spec:
             name: {{ .Values.checklinks.nginx.configMap.name | default (printf "%s-nginx-conf" $fullName) }}
         - name: nginx-tmp
           emptyDir: {}
-      {{- if eq "arm64" .Values.arch }}
-      tolerations:
-        - key: arch
-          operator: Equal
-          value: {{ .Values.arch }}
-          effect: NoSchedule
-      nodeSelector:
-        kubernetes.io/arch: {{ .Values.arch }}
-      {{- end }}
 {{- end }}

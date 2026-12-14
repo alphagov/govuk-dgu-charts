@@ -1,6 +1,5 @@
 ckanHelmValues:
   environment: production
-  arch: arm64
   script:
     enabled: false
     description: "Delete a list of datasets given by DEFRA"
@@ -22,6 +21,10 @@ ckanHelmValues:
         memory: 2Gi
     args: ["gunicorn -c $CKAN_CONFIG/gunicorn_config.py --bind 0.0.0.0:5000 wsgi:application --timeout 120 --workers 4"]
     replicaCount: 3
+    securityContext:
+      runAsUser: 900
+      runAsGroup: 900
+      fsGroup: 900
     ingress:
       host: ckan.eks.production.govuk.digital
       ingressClassName: aws-alb
@@ -138,7 +141,6 @@ ckanHelmValues:
     enabled: true
 datagovukHelmValues:
   environment: production
-  arch: arm64
   datagovuk:
     featureFlagsEnabled: ""
     replicaCount: 2
@@ -189,7 +191,6 @@ datagovukHelmValues:
   externalSecret:
     enabled: true
 dguSharedHelmValues:
-  arch: arm64
   redis:
     replicaCount: 1
     resources:

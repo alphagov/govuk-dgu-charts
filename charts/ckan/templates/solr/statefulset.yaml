@@ -17,7 +17,7 @@ spec:
       labels:
         app: {{ $fullName }}
         app.kubernetes.io/name: {{ $fullName }}
-        app.kubernetes.io/arch: {{ default "amd64" .Values.arch }}
+        app.kubernetes.io/arch: arm64
     spec:
       securityContext:
         runAsNonRoot: true
@@ -74,14 +74,5 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: {{ .Values.solr.persistence.persistentVolumeClaimName }}
-      {{- end }}
-      {{- if eq "arm64" .Values.arch }}
-      tolerations:
-        - key: arch
-          operator: Equal
-          value: {{ .Values.arch }}
-          effect: NoSchedule
-      nodeSelector:
-        kubernetes.io/arch: {{ .Values.arch }}
       {{- end }}
 {{- end }}

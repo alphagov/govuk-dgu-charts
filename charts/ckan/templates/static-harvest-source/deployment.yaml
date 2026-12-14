@@ -15,7 +15,7 @@ spec:
     metadata:
       labels:
         app: {{ .Release.Name }}-static-harvest-source
-        app.kubernetes.io/arch: {{ default "amd64" .Values.arch }}
+        app.kubernetes.io/arch: arm64
     spec:
       securityContext:
         runAsNonRoot: true
@@ -35,13 +35,4 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop: ["ALL"]
-      {{- if eq "arm64" .Values.arch }}
-      tolerations:
-        - key: arch
-          operator: Equal
-          value: {{ .Values.arch }}
-          effect: NoSchedule
-      nodeSelector:
-        kubernetes.io/arch: {{ .Values.arch }}
-      {{- end }}
 {{- end }}
