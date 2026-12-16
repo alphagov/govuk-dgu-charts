@@ -78,7 +78,7 @@ ckanHelmValues:
     nginx:
       denyCrawlers: false
     dbBackupSync:
-      enabled: true
+      enabled: false
       iamRoleARN: "arn:aws:iam::172025368201:role/ckan-db-backup-xaccount-sync-govuk"
       sourceS3BucketName: "govuk-production-database-backups"
       targetS3BucketName: "production-account-ckan-backup"
