@@ -73,7 +73,7 @@ ckanHelmValues:
       name: ckan
       iamRoleARN: arn:aws:iam::210287912431:role/ckan-govuk
     dbBackupSync:
-      enabled: true
+      enabled: false
       iamRoleARN: "arn:aws:iam::210287912431:role/ckan-db-backup-xaccount-sync-govuk"
       sourceS3BucketName: "govuk-integration-database-backups"
       targetS3BucketName: "integration-account-ckan-backup"
