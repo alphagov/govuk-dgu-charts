@@ -76,7 +76,7 @@ ckanHelmValues:
       name: ckan
       iamRoleARN: arn:aws:iam::172025368201:role/ckan-govuk
     nginx:
-      denyCrawlers: false
+      denyCrawlers: true
     dbBackupSync:
       enabled: false
       iamRoleARN: "arn:aws:iam::172025368201:role/ckan-db-backup-xaccount-sync-govuk"

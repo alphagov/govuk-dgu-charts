@@ -67,6 +67,18 @@ data:
         ~*Clickagy                 1;
         ~*serpstatbot              1;
         ~*DataForSeoBot            1;
+        ~*meta-webindexer          1;
+      }
+      {{- end }}
+
+      {{- if eq .Values.environment "production" }}
+      map $uri $robots_tag {
+        default          "";
+        ~^/dataset       "noindex, nofollow";
+        ~^/organization  "noindex, nofollow";
+        ~^/harvest       "noindex, nofollow";
+        ~^/group         "noindex, nofollow";
+        ~^/tag           "noindex, nofollow";
       }
       {{- end }}
 
@@ -109,9 +121,16 @@ data:
         add_header Permissions-Policy $permissions_policy;
         add_header X-Content-Type-Options $x_content_type_options always;
 
-        {{- if ( or (ne .Values.environment "production") (eq .Values.ckan.nginx.denyCrawlers true ) ) }}
+        {{- if ne .Values.environment "production" }}
         add_header X-Robots-Tag "noindex";
+        {{- else }}
+        add_header X-Robots-Tag $robots_tag;
         {{- end }}
+
+        location = /robots.txt {
+          default_type text/plain;
+          return 200 "User-agent: *\nDisallow: /dataset/\nDisallow: /dataset?\nDisallow: /organization/\nDisallow: /harvest/\nDisallow: /group/\nDisallow: /tag/\nDisallow: /user/\nDisallow: /dashboard/\nDisallow: /revision/\nAllow: /api/\nAllow: /\n";
+        }
 
         location / {
           {{- if .Values.ckan.nginx.denyCrawlers }}
